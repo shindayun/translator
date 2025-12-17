@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>특수교육 진단평가 통역</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #EBF4FF 0%, #E9D8FD 100%);
+            min-height: 100vh;
+            padding: 12px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .header {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo {
+            background: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%);
+            padding: 10px;
+            border-radius: 12px;
+        }
+        .logo svg {
+            width: 24px;
+            height: 24px;
+            color: white;
+            display: block;
+        }
+        .title {
+            font-weight: bold;
+            color: #1F2937;
+            font-size: 16px;
+        }
+        .subtitle {
+            font-size: 12px;
+            color: #6B7280;
+        }
+        .header-buttons {
+            display: flex;
+            gap: 8px;
+        }
+        .btn {
+            padding: 12px 18px;
+            border-radius: 10px;
+            border: none;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+            touch-action: manipulation;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        .btn:active {
+            transform: scale(0.95);
+            opacity: 0.8;
+        }
+        .btn-green {
+            background: #22C55E;
+            color: white;
+        }
+        .btn-red {
+            background: #EF4444;
+            color: white;
+        }
+        .btn-blue {
+            background: #3B82F6;
+            color: white;
+        }
+        .btn-purple {
+            background: #8B5CF6;
+            color: white;
+        }
+        .chat-area {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .messages {
+            height: calc(100vh - 400px);
+            min-height: 200px;
+            overflow-y: auto;
+            padding: 16px;
+            background: #F9FAFB;
+            -webkit-overflow-scrolling: touch;
+        }
+        .welcome {
+            text-align: center;
+            color: #9CA3AF;
+            padding: 40px 20px;
+        }
+        .welcome svg {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 12px auto;
+            color: #D1D5DB;
+            display: block;
+        }
+        .message {
+            margin-bottom: 16px;
+            display: flex;
+        }
+        .message.teacher {
+            justify-content: flex-start;
+        }
+        .message.guardian {
+            justify-content: flex-end;
+        }
+        .message-content {
+            max-width: 85%;
+        }
+        .message-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        .message.guardian .message-header {
+            justify-content: flex-end;
+        }
+        .sender-tag {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+        }
+        .sender-tag.teacher {
+            background: #3B82F6;
+        }
+        .sender-tag.guardian {
+            background: #8B5CF6;
+        }
+        .time-tag {
+            font-size: 11px;
+            color: #9CA3AF;
+        }
+        .bubble {
+            padding: 12px 16px;
+            border-radius: 16px;
+            margin-bottom: 6px;
+            font-size: 15px;
+            line-height: 1.5;
+            word-break: keep-all;
+        }
+        .bubble.original.teacher {
+            background: #3B82F6;
+            color: white;
+            border-top-left-radius: 4px;
+        }
+        .bubble.original.guardian {
+            background: #8B5CF6;
+            color: white;
+            border-top-right-radius: 4px;
+        }
+        .bubble.translated.teacher {
+            background: #EFF6FF;
+            border: 1px solid #BFDBFE;
+            color: #1E40AF;
+            border-top-left-radius: 4px;
+        }
+        .bubble.translated.guardian {
+            background: #F5F3FF;
+            border: 1px solid #DDD6FE;
+            color: #5B21B6;
+            border-top-right-radius: 4px;
+        }
+        .input-area {
+            border-top: 2px solid #E5E7EB;
+            padding: 16px;
+            background: white;
+        }
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+        @media (min-width: 768px) {
+            .input-row {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .input-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .input-wrapper {
+            display: flex;
+            gap: 8px;
+        }
+        .text-input {
+            flex: 1;
+            padding: 14px 16px;
+            border: 2px solid #E5E7EB;
+            border-radius: 12px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.2s;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+        .text-input:focus {
+            border-color: #3B82F6;
+        }
+        .text-input.purple:focus {
+            border-color: #8B5CF6;
+        }
+        .notice {
+            margin-top: 12px;
+            padding: 12px;
+            background: #EFF6FF;
+            border: 1px solid #BFDBFE;
+            border-radius: 12px;
+            font-size: 12px;
+            color: #1E40AF;
+            line-height: 1.6;
+        }
+        .notice-title {
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 12px;
+            font-size: 12px;
+            color: #6B7280;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-left">
+                <div class="logo">
+                    <svg fill="none" stroke="white" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="title">특수교육 진단평가 통역</div>
+                    <div class="subtitle">Special Education Assessment</div>
+                </div>
+            </div>
+            <div class="header-buttons">
+                <button type="button" class="btn btn-green" id="exportBtn">📥 내보내기</button>
+                <button type="button" class="btn btn-red" id="clearBtn">🗑️</button>
+            </div>
+        </div>
+
+        <div class="chat-area">
+            <div class="messages" id="chatMessages">
+                <div class="welcome" id="welcomeMsg">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                    </svg>
+                    <p style="font-weight: 600;">대화를 시작해보세요!</p>
+                    <p style="font-size: 14px; margin-top: 4px;">Start your conversation!</p>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <div class="input-row">
+                    <div class="input-group">
+                        <div class="input-label">
+                            <span class="sender-tag teacher">교사</span>
+                            <span style="font-size: 12px; color: #6B7280;">한국어 → English</span>
+                        </div>
+                        <div class="input-wrapper">
+                            <input type="text" id="teacherInput" class="text-input" placeholder="한국어로 입력하세요...">
+                            <button type="button" class="btn btn-blue" id="teacherBtn">전송</button>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="input-label">
+                            <span class="sender-tag guardian">Guardian</span>
+                            <span style="font-size: 12px; color: #6B7280;">English → 한국어</span>
+                        </div>
+                        <div class="input-wrapper">
+                            <input type="text" id="guardianInput" class="text-input purple" placeholder="Type in English...">
+                            <button type="button" class="btn btn-purple" id="guardianBtn">Send</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="notice">
+            <div class="notice-title">📋 Notice on Translation Tool Use</div>
+            <div>This translation tool is used to support accurate communication during the assessment process. Conversation records may be saved and printed by the evaluator solely for review purposes when necessary.</div>
+        </div>
+
+        <div class="footer">
+            💡 화면을 두 분이 함께 보며 사용하세요 / Share the screen between both parties
+        </div>
+    </div>
+
+    <script>
+        var chatHistory = [];
+
+        var koToEnTerms = {
+            '특수교육운영위원회': 'Special Education Committee',
+            '특수교육지원센터': 'Special Education Support Center',
+            '북부특수교육지원센터': 'Northern Special Education Support Center',
+            '남부특수교육지원센터': 'Southern Special Education Support Center',
+            '동부특수교육지원센터': 'Eastern Special Education Support Center',
+            '서부특수교육지원센터': 'Western Special Education Support Center',
+            '중부특수교육지원센터': 'Central Special Education Support Center',
+            '교육지원청': 'District Office of Education',
+            '협력기관': 'cooperating agency',
+            '노원구': 'Nowon-gu (district)',
+            '성북구': 'Seongbuk-gu (district)',
+            '강북구': 'Gangbuk-gu (district)',
+            '도봉구': 'Dobong-gu (district)',
+            '진단평가': 'special education evaluation',
+            '진단검사': 'educational evaluation',
+            '선별검사': 'screening test',
+            '심층 평가': 'in-depth evaluation',
+            '심층평가': 'in-depth evaluation',
+            '추가 검사': 'additional assessment',
+            '추가검사': 'additional assessment',
+            '심리평가검사결과지': 'psychological evaluation report',
+            '심리평가': 'psychological evaluation',
+            '심리검사': 'psychological testing',
+            '검사도구': 'assessment tools',
+            '관찰': 'observation',
+            '심의': 'review and deliberation',
+            '적격성': 'eligibility',
+            '대상자 선정': 'eligibility determination',
+            '선정': 'eligibility determination',
+            '재선정': 're-evaluation',
+            '특수교육대상자': 'student eligible for special education',
+            '특수교육': 'special education',
+            '특수교육법': 'Act on Special Education for Persons with Disabilities',
+            '개별화교육계획': 'Individualized Education Program (IEP)',
+            '개별화교육': 'individualized education',
+            '통합교육': 'inclusive education',
+            '순회교육': 'itinerant education services',
+            '전환교육': 'transition services',
+            '일반학급': 'general education classroom',
+            '특수학급': 'special education classroom',
+            '일반교사': 'general education teacher',
+            '특수교사': 'special education teacher',
+            '담임교사': 'homeroom teacher',
+            '방과후학교': 'After-School Program',
+            '늘봄학교': 'Neulbom (All-Day) School',
+            '굳센카드': 'Goodsen Card',
+            '카카오톡': 'KakaoTalk',
+            '장애영역': 'disability category',
+            '발달지연': 'developmental delay',
+            '발달지체': 'developmental delay',
+            '학습장애': 'learning disability',
+            '정서행동장애': 'emotional and behavioral disorder',
+            '자폐성장애': 'autism spectrum disorder',
+            '지적장애': 'intellectual disability',
+            '의사소통장애': 'communication disorder',
+            '청각장애': 'hearing impairment',
+            '시각장애': 'visual impairment',
+            '지체장애': 'physical disability',
+            '건강장애': 'health impairment',
+            '장애': 'disability',
+            '치료지원': 'related services',
+            '언어치료': 'speech-language therapy',
+            '작업치료': 'occupational therapy',
+            '물리치료': 'physical therapy',
+            '행동지원': 'behavioral support',
+            '보조공학': 'assistive technology',
+            '적응행동': 'adaptive behavior',
+            '적응행동기능': 'adaptive behavior functioning',
+            '사회성': 'social skills',
+            '문제행동': 'challenging behavior',
+            '자조기술': 'self-help skills',
+            '학습효과': 'test familiarity effects',
+            '또래': 'peers',
+            '생육사': 'developmental history',
+            '만나이': 'international age',
+            '보호자': 'parent or guardian',
+            '동의서': 'consent form',
+            '배치': 'placement',
+            '학부모': 'parent',
+            '의무교육': 'compulsory education',
+            '학적': 'school register',
+            '유예': 'deferment',
+            '통역폼': 'translation tool',
+            '번역 도구': 'translation tool',
+            '번역폼': 'translation tool'
+        };
+
+        var enToKoTerms = {
+            'IEP': '개별화교육계획(IEP)',
+            'Individualized Education Program': '개별화교육계획',
+            'special education': '특수교육',
+            'Special Education Act': '특수교육법',
+            'diagnostic assessment': '진단평가',
+            'in-depth evaluation': '심층 평가',
+            'additional assessment': '추가 검사',
+            'psychological evaluation': '심리평가',
+            'psychological testing': '심리검사',
+            'psychological evaluation report': '심리평가검사결과지',
+            'assessment tools': '검사도구',
+            'cooperating agency': '협력기관',
+            'observation': '관찰',
+            'eligibility determination': '선정',
+            're-evaluation': '재선정',
+            'eligibility': '적격성/대상자 선정',
+            'disability category': '장애영역',
+            'disability': '장애',
+            'developmental delay': '발달지연',
+            'autism spectrum disorder': '자폐성장애',
+            'learning disability': '학습장애',
+            'intellectual disability': '지적장애',
+            'speech-language therapy': '언어치료',
+            'occupational therapy': '작업치료',
+            'physical therapy': '물리치료',
+            'related services': '치료지원',
+            'inclusive education': '통합교육',
+            'placement': '배치',
+            'consent': '동의',
+            'assessment': '평가',
+            'evaluation': '진단평가',
+            'therapy': '치료',
+            'services': '지원서비스',
+            'parent or guardian': '보호자',
+            'general education classroom': '일반학급',
+            'special education classroom': '특수학급',
+            'general education teacher': '일반교사',
+            'special education teacher': '특수교사',
+            'homeroom teacher': '담임교사',
+            'After-School Program': '방과후학교',
+            'Goodsen Card': '굳센카드',
+            'KakaoTalk': '카카오톡',
+            'translation tool': '번역 도구',
+            'developmental history': '생육사',
+            'international age': '만나이',
+            'test familiarity effects': '학습효과',
+            'peers': '또래',
+            'adaptive behavior': '적응행동',
+            'Nowon-gu': '노원구',
+            'Seongbuk-gu': '성북구',
+            'Gangbuk-gu': '강북구',
+            'Dobong-gu': '도봉구'
+        };
+
+        function translateText(text, sourceLang, targetLang, callback) {
+            var processedText = text;
+
+            if (sourceLang === 'ko') {
+                var terms = Object.keys(koToEnTerms).sort(function(a, b) {
+                    return b.length - a.length;
+                });
+                for (var i = 0; i < terms.length; i++) {
+                    var ko = terms[i];
+                    var en = koToEnTerms[ko];
+                    processedText = processedText.split(ko).join(en);
+                }
+                if (!/[가-힣]/.test(processedText)) {
+                    callback(processedText);
+                    return;
+                }
+            }
+
+            var langPair = sourceLang + '|' + targetLang;
+            var url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(processedText) + '&langpair=' + langPair + '&de=sped.translator@gmail.com';
+
+            var xhr = new XMLHttpRequest();
+            xhr.open('GET', url, true);
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState === 4) {
+                    if (xhr.status === 200) {
+                        try {
+                            var data = JSON.parse(xhr.responseText);
+                            if (data.responseStatus === 200) {
+                                var translated = data.responseData.translatedText;
+                                
+                                if (targetLang === 'ko') {
+                                    var enTerms = Object.keys(enToKoTerms).sort(function(a, b) {
+                                        return b.length - a.length;
+                                    });
+                                    for (var j = 0; j < enTerms.length; j++) {
+                                        var en = enTerms[j];
+                                        var ko = enToKoTerms[en];
+                                        var regex = new RegExp(en, 'gi');
+                                        translated = translated.replace(regex, ko);
+                                    }
+                                }
+                                callback(translated);
+                            } else {
+                                callback('[번역 오류]');
+                            }
+                        } catch (e) {
+                            callback('[번역 오류]');
+                        }
+                    } else {
+                        callback('[번역 오류]');
+                    }
+                }
+            };
+            xhr.send();
+        }
+
+        function sendMessage(sender) {
+            var inputId = sender === 'teacher' ? 'teacherInput' : 'guardianInput';
+            var input = document.getElementById(inputId);
+            var text = input.value.trim();
+            
+            if (!text) return;
+
+            var sourceLang = sender === 'teacher' ? 'ko' : 'en';
+            var targetLang = sender === 'teacher' ? 'en' : 'ko';
+            var senderName = sender === 'teacher' ? '교사' : 'Guardian';
+
+            input.value = '';
+
+            var welcome = document.getElementById('welcomeMsg');
+            if (welcome) {
+                welcome.parentNode.removeChild(welcome);
+            }
+
+            var messageId = Date.now();
+            addMessageBubble(messageId, sender, senderName, text, '번역 중... / Translating...');
+
+            translateText(text, sourceLang, targetLang, function(translated) {
+                updateTranslation(messageId, translated);
+
+                var now = new Date();
+                var timestamp = now.toLocaleString('ko-KR');
+                chatHistory.push({
+                    timestamp: timestamp,
+                    sender: senderName,
+                    original: text,
+                    translated: translated
+                });
+            });
+
+            scrollToBottom();
+        }
+
+        function addMessageBubble(id, sender, senderName, original, translated) {
+            var chatContainer = document.getElementById('chatMessages');
+
+            var messageDiv = document.createElement('div');
+            messageDiv.className = 'message ' + sender;
+            messageDiv.id = 'msg-' + id;
+
+            var now = new Date();
+            var hours = now.getHours();
+            var minutes = now.getMinutes();
+            var ampm = hours >= 12 ? '오후' : '오전';
+            hours = hours % 12;
+            hours = hours ? hours : 12;
+            minutes = minutes < 10 ? '0' + minutes : minutes;
+            var time = ampm + ' ' + hours + ':' + minutes;
+
+            var html = '<div class="message-content">';
+            html += '<div class="message-header">';
+            html += '<span class="sender-tag ' + sender + '">' + senderName + '</span>';
+            html += '<span class="time-tag">' + time + '</span>';
+            html += '</div>';
+            html += '<div class="bubble original ' + sender + '">' + original + '</div>';
+            html += '<div class="bubble translated ' + sender + '" id="trans-' + id + '">' + translated + '</div>';
+            html += '</div>';
+
+            messageDiv.innerHTML = html;
+            chatContainer.appendChild(messageDiv);
+            scrollToBottom();
+        }
+
+        function updateTranslation(id, translated) {
+            var transDiv = document.getElementById('trans-' + id);
+            if (transDiv) {
+                transDiv.textContent = translated;
+            }
+        }
+
+        function scrollToBottom() {
+            var chatContainer = document.getElementById('chatMessages');
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        function exportChat() {
+            if (chatHistory.length === 0) {
+                alert('내보낼 대화가 없습니다.\nNo conversation to export.');
+                return;
+            }
+
+            var now = new Date();
+            var date = now.getFullYear() + '-' + (now.getMonth() + 1) + '-' + now.getDate();
+            var content = '특수교육 진단평가 통역 기록\nSpecial Education Assessment Interpretation Record\n';
+            content += '날짜/Date: ' + date + '\n';
+            content += '==================================================\n\n';
+
+            for (var i = 0; i < chatHistory.length; i++) {
+                var msg = chatHistory[i];
+                content += '[' + msg.timestamp + '] ' + msg.sender + '\n';
+                content += '원문/Original: ' + msg.original + '\n';
+                content += '번역/Translation: ' + msg.translated + '\n';
+                content += '------------------------------\n';
+            }
+
+            var blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = '진단평가_통역기록_' + date + '.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function clearChat() {
+            if (chatHistory.length === 0) return;
+            
+            if (confirm('대화 기록을 모두 삭제하시겠습니까?\nClear all conversation history?')) {
+                chatHistory = [];
+                var chatContainer = document.getElementById('chatMessages');
+                chatContainer.innerHTML = '<div class="welcome" id="welcomeMsg"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width:48px;height:48px;margin:0 auto 12px auto;display:block;color:#D1D5DB;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg><p style="font-weight:600;">대화를 시작해보세요!</p><p style="font-size:14px;margin-top:4px;">Start your conversation!</p></div>';
+            }
+        }
+
+        // ✅ 이벤트 리스너 등록 (아이패드 호환)
+        document.addEventListener('DOMContentLoaded', function() {
+            // 교사 전송 버튼
+            document.getElementById('teacherBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                sendMessage('teacher');
+            });
+            document.getElementById('teacherBtn').addEventListener('touchend', function(e) {
+                e.preventDefault();
+                sendMessage('teacher');
+            });
+
+            // 보호자 전송 버튼
+            document.getElementById('guardianBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                sendMessage('guardian');
+            });
+            document.getElementById('guardianBtn').addEventListener('touchend', function(e) {
+                e.preventDefault();
+                sendMessage('guardian');
+            });
+
+            // 내보내기 버튼
+            document.getElementById('exportBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                exportChat();
+            });
+            document.getElementById('exportBtn').addEventListener('touchend', function(e) {
+                e.preventDefault();
+                exportChat();
+            });
+
+            // 삭제 버튼
+            document.getElementById('clearBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                clearChat();
+            });
+            document.getElementById('clearBtn').addEventListener('touchend', function(e) {
+                e.preventDefault();
+                clearChat();
+            });
+
+            // Enter 키 이벤트
+            document.getElementById('teacherInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    sendMessage('teacher');
+                }
+            });
+
+            document.getElementById('guardianInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    sendMessage('guardian');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
